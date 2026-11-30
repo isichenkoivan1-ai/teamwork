@@ -2,7 +2,7 @@
 WIDTH = 480
 HEIGHT = 720
 FPS = 60
-TITLE = "Ухиляйся кульку!"
+TITLE = "Ухиляйся кулькою!"
 
 # Кольори (RGB)
 BG_COLOR = (18, 22, 34)
@@ -13,14 +13,14 @@ ACCENT_COLOR = (120, 255, 160)
 
 # Параметри кульки
 BALL_RADIUS = 16
-BALL_Y = 180          # Фіксована позиція по вертикалі (ілюзія руху вгору)
-BALL_SPEED_X = 340    # Швидкість руху вліво/вправо (пікселів/сек)
+BALL_Y = HEIGHT - 150  # Кулька внизу екрана, летить "угору"
+BALL_SPEED_X = 340
 
 # Параметри перешкод та світу
-SCROLL_SPEED_START = 210
-SCROLL_SPEED_MAX = 460
-SPEED_INCREMENT = 6.0     # Прискорення за секунду
+SCROLL_SPEED_START = 240
+SCROLL_SPEED_MAX = 500
+SPEED_INCREMENT = 6.0
 OBSTACLE_HEIGHT = 24
-OBSTACLE_GAP = 125        # Ширина проходу між перешкодами
+OBSTACLE_GAP = 130
 SPAWN_INTERVAL_START = 1.35
 SPAWN_INTERVAL_MIN = 0.65

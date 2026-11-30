@@ -7,6 +7,7 @@ from settings import (
     BG_COLOR,
     TEXT_COLOR,
     ACCENT_COLOR,
+    OBSTACLE_HEIGHT,
     SCROLL_SPEED_START,
     SCROLL_SPEED_MAX,
     SPEED_INCREMENT,
@@ -30,7 +31,7 @@ class Game:
         self.ball = PlayerBall(WIDTH / 2)
         self.obstacles: list[ObstaclePair] = []
         self.scroll_speed = SCROLL_SPEED_START
-        self.spawn_timer = 0.2
+        self.spawn_timer = 0.1
         self.spawn_interval = SPAWN_INTERVAL_START
         self.score = 0
         self.game_over = False
@@ -47,8 +48,8 @@ class Game:
         )
 
     def _spawn_obstacle(self) -> None:
-        # Нова перешкода з'являється знизу та рухається вгору відносно кульки
-        self.obstacles.append(ObstaclePair(y=HEIGHT + 10))
+        # Перешкода з'являється за верхнім краєм екрана і рухається вниз назустріч кульці
+        self.obstacles.append(ObstaclePair(y=-OBSTACLE_HEIGHT))
 
     def update(self, dt: float) -> None:
         if self.game_over:
@@ -72,8 +73,8 @@ class Game:
             ):
                 self.game_over = True
 
-            # Зараховуємо очко, коли перешкода пройшла вище кульки
-            if not obs.passed and (obs.y + obs.height) < (self.ball.y - self.ball.radius):
+            # Очко зараховується, коли перешкода опустилася нижче кульки
+            if not obs.passed and obs.y > (self.ball.y + self.ball.radius):
                 obs.passed = True
                 self.score += 1
 
